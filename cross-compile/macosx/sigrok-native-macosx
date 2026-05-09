@@ -27,7 +27,8 @@ PREFIX=$HOME/sr_macosx
 BUILDDIR=./build
 
 # The path where the libsigrok Python bindings will be installed.
-PYPATH=$PREFIX/lib/python2.7/site-packages
+# 2026/5/9 fix 2.7 to 3.12
+PYPATH=$PREFIX/lib/python3.12/site-packages
 
 # Edit this to control verbose build output.
 # V="V=1 VERBOSE=1"
@@ -45,7 +46,8 @@ export CC=gcc
 export CXX=g++
 
 # We use Qt 5.5 in order to remain compatible with more versions of Mac OS X.
-QTVER=qt@5.5
+# 2026/5/9 fix 5.5 to 5
+QTVER=qt@5
 
 # Path to Qt5 binaries (needed for cmake to find the Qt5 libs).
 export PATH="$(brew --prefix $QTVER)/bin:$PATH"
@@ -56,8 +58,9 @@ export PATH="$(brew --prefix $QTVER)/bin:$PATH"
 
 # PKG_CONFIG_PATH will need to point to pkg-config files of Homebrew's
 # keg-only formulae.
+# 2026/5/9 delete python@2
 P="$PREFIX/lib/pkgconfig"
-for FORMULA in libffi python@2 python@3 "$QTVER"; do
+for FORMULA in libffi python@3 "$QTVER"; do
     P="$P:$(brew --prefix "$FORMULA")/lib/pkgconfig"
 done
 
